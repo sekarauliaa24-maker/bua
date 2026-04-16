@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <title>Daftar Buah</title>
+  <link rel="stylesheet" href="sekar.css">
+</head>
+<body>
+
+    <!-- input dan tombol -->
+     <h1>Input Data dan Tabel</h1>
+    <!-- input ini digunakan untuk memasukkan nama buah -->
+    <input id="inputBuah" placeholder="Nama buah" />
+    <!-- tombol ini digunakan untuk menambahkan nama buah ke dalam daftar -->
+    <button onclick="tambahBuah()">Tambah</button>
+
+    <!-- Tabel daftar nama Buah -->
+    <table border="1" id="tabelBuah">
+      <thead>
+        <h2>Data tampilkan Di Sini</h2>
+        <tr>
+          <th>No</th>
+          <th>Nama Buah</th>
+          <th>Aksi</th>
+        </tr>
+      </thead>
+      <tbody></tbody>  <!--isi tabel dinamis menggunakan js-->
+    </table>
+
+    <script>
+      // Array untuk menyimpan daftar nama buah sementara di sini
+      const daftarBuah = [];
+
+      //<tbody> untuk menampilkan data buah
+      const tbody = document.querySelector('#tabelBuah tbody');
+
+      // untuk menambahkan nama buah ke dalam array dan tampil di tabel
+      function tambahBuah() {
+
+        // mengambil inputan
+        const input = document.getElementById('inputBuah');
+        // mengambil inputan nama buah dan menghapus spasi di awal dan akhir
+        const nama = input.value.trim();
+
+        // validasi inputan kosong dan tampilan peringatan
+        if (!nama) {
+          alert('Masukkan nama buah!');
+          return; // menghentikan eksekusi jika inputan kosong
+        }
+
+        // untuk menambahkan nama buah ke array
+        daftarBuah.push(nama);
+
+        // mengosongkan input untuk nama berikutnya
+        input.value = '';
+
+        //memanggil untuk menapikan daftar terbaru di tabel
+        tampilkan();
+      }
+
+      // untuk menghapus nama buah dari daftar   
+      function hapusBuah(index) {
+
+        // menghapus 1 nama buah dari array melalu index
+        daftarBuah.splice(index, 1);
+        // dan ini untuk menampilkan daftar yang tersisa
+        tampilkan();
+      }
+
+      // untuk menampilkan daftar nama buah di tabel html
+      function tampilkan() {
+
+        // mengosongkan isi tbody / tabel
+        tbody.innerHTML = '';
+
+        // menampilkan setiap nama buah di tabel 
+        daftarBuah.forEach((buah, i) => {
+
+          // menambahkan baris baru untuk setiap nama buah
+          tbody.innerHTML += `
+            <tr>
+              <td>${i + 1}</td> <!-- nomor urut dimulai dari 1 -->
+              <td>${buah}</td> <!--Nama buah-->
+
+              <!-- Tombol untuk menghapus buah, memanggil fungsi hapusBuah dengan index -->
+              <td><button onclick="hapusBuah(${i})">Hapus</button></td>
+            </tr>`;
+        });
+      }
+    </script>
+
+</body>
+</html>
